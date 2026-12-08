@@ -32,8 +32,9 @@ class CodeOcean:
         agent_id: Optional agent identifier for tracking AI agent API usage on behalf of users
         agent_session_id: Optional agent session identifier for tagging resources an AI agent
                 creates during a session
-        space_id: Optional space identifier; requests act in that space (sent as the Space-ID
-                header). Without it, requests act in Overview
+        space_id: Optional ID of the Code Ocean space to work in, as when selecting that space in
+                the web app. Requests then find, create and change resources in that space, and
+                the token's user must be a member of it. Without it, requests work in Overview
     """
 
     domain: str
