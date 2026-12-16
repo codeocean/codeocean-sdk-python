@@ -32,6 +32,9 @@ class CodeOcean:
         agent_id: Optional agent identifier for tracking AI agent API usage on behalf of users
         agent_session_id: Optional agent session identifier for tagging resources an AI agent
                 creates during a session
+        space_id: Optional ID of the Code Ocean space to work in, as when selecting that space in
+                the web app. Requests then find, create and change resources in that space, and
+                the token's user must be a member of it. Without it, requests work in Overview
     """
 
     domain: str
@@ -39,6 +42,7 @@ class CodeOcean:
     retries: Optional[Retry | int] = 0
     agent_id: Optional[str] = None
     agent_session_id: Optional[str] = None
+    space_id: Optional[str] = None
 
     # Minimum server version required by this SDK
     MIN_SERVER_VERSION = "4.8.0"
@@ -54,6 +58,8 @@ class CodeOcean:
             self.session.headers.update({"Agent-Id": self.agent_id})
         if self.agent_session_id:
             self.session.headers.update({"Agent-Session-Id": self.agent_session_id})
+        if self.space_id:
+            self.session.headers.update({"Space-ID": self.space_id})
         self.session.hooks["response"] = [self._error_handler]
         self.session.mount(self.domain, TCPKeepAliveAdapter(max_retries=self.retries))
 

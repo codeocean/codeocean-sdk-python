@@ -14,6 +14,7 @@ class TestClient(unittest.TestCase):
         self.test_token = "test_token_123"
         self.test_agent_id = "test_agent_456"
         self.test_agent_session_id = "6f1c2a3e-8b4d-4e5f-9a6b-7c8d9e0f1a2b"
+        self.test_space_id = "3b2a1c0d-9e8f-4a7b-8c6d-5e4f3a2b1c0d"
 
     def test_basic_init(self):
         """Test a basic client initialization."""
@@ -107,3 +108,28 @@ class TestClient(unittest.TestCase):
         # Verify the session headers are correctly configured
         headers = client.session.headers
         self.assertNotIn("Agent-Session-Id", headers)
+
+    def test_space_id_header_set_when_provided(self):
+        """Test that Space-ID header is set when space_id is provided."""
+        client = CodeOcean(
+            domain=self.test_domain,
+            token=self.test_token,
+            space_id=self.test_space_id,
+        )
+
+        # Verify the session headers are correctly configured
+        headers = client.session.headers
+        self.assertIn("Space-ID", headers)
+        self.assertEqual(headers["Space-ID"], self.test_space_id)
+
+    def test_space_id_header_not_set_when_none(self):
+        """Test that Space-ID header is not set when space_id is None."""
+        client = CodeOcean(
+            domain=self.test_domain,
+            token=self.test_token,
+            space_id=None,
+        )
+
+        # Verify the session headers are correctly configured
+        headers = client.session.headers
+        self.assertNotIn("Space-ID", headers)
