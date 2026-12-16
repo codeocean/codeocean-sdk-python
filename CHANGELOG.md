@@ -1,6 +1,9 @@
 CHANGELOG
 =========
 
+## 0.18.1 (2026-12-10)
+- [#84](https://github.com/codeocean/codeocean-sdk-python/pull/84) fix: make codeocean.components an alias of codeocean.models.components
+
 ## 0.18.0 (2026-11-23)
 - [#81](https://github.com/codeocean/codeocean-sdk-python/pull/81) feat: add agent_session_id to send Agent-Session-Id header
 
