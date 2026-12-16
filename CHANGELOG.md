@@ -1,6 +1,10 @@
 CHANGELOG
 =========
 
+## 0.19.0 (2026-12-16)
+- [#83](https://github.com/codeocean/codeocean-sdk-python/pull/83) feat: add space_id to send Space-ID header
+- [#84](https://github.com/codeocean/codeocean-sdk-python/pull/84) fix: make codeocean.components an alias of codeocean.models.components
+
 ## 0.18.0 (2026-11-23)
 - [#81](https://github.com/codeocean/codeocean-sdk-python/pull/81) feat: add agent_session_id to send Agent-Session-Id header
 
